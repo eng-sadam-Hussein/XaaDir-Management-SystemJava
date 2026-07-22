@@ -1,0 +1,9 @@
+target/
+.git/
+.env
+.env.*
+!.env.example
+.xaadir-jwt-secret
+*.log
+.idea/
+.vscode/
