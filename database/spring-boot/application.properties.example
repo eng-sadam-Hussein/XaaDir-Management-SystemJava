@@ -1,0 +1,22 @@
+# Copy relevant values into src/main/resources/application.properties.
+# Never commit a real password.
+
+spring.application.name=xaadir-backend
+server.port=8080
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/xaadir_db
+spring.datasource.username=${DB_USERNAME:postgres}
+spring.datasource.password=${DB_PASSWORD}
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+# The SQL package is the authoritative schema.
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.properties.hibernate.jdbc.time_zone=UTC
+spring.jpa.open-in-view=false
+
+# Helpful during development
+spring.datasource.hikari.maximum-pool-size=10
+spring.datasource.hikari.minimum-idle=2
+spring.datasource.hikari.connection-timeout=30000

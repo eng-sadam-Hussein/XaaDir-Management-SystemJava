@@ -1,0 +1,44 @@
+XAADIR BACKEND — HALKAN KA BILOW
+================================
+
+Backend-kan wuxuu si toos ah ula jaanqaadayaa PostgreSQL database-kaaga:
+  Database: xaadir_db
+  Host: localhost
+  Port: 5432
+
+TALLAABADA 1 — Hubi code-ka
+  Double-click: CHECK_BACKEND.bat
+  Tani waxay compile-gareyneysaa code-ka oo waxay orodsiineysaa tests-ka.
+
+TALLAABADA 2 — Kici backend-ka
+  Double-click: RUN_BACKEND.bat
+  Geli PostgreSQL password-ka user-ka postgres marka lagu weydiiyo.
+
+TALLAABADA 3 — Fur Swagger
+  Browser-ka ka fur:
+  http://localhost:8080/swagger-ui.html
+
+TALLAABADA 4 — Samee administrator-ka ugu horreeya
+  Swagger dhexdiisa orod:
+  POST /api/v1/auth/bootstrap-admin
+
+  Endpoint-kan hal mar oo keliya ayuu shaqeeyaa, inta users table-ku madhan yahay.
+
+TALLAABADA 5 — Login
+  Orod:
+  POST /api/v1/auth/login
+
+  Copy token-ka, kadib Swagger-ka ka guji Authorize oo geli:
+  Bearer YOUR_TOKEN
+
+FILES MUHIIM AH
+  RUN_BACKEND.bat       — backend-ka kici
+  CHECK_BACKEND.bat     — compile + tests
+  BUILD_BACKEND.bat     — production JAR samee
+  README.md             — full setup instructions
+  docs/API_ENDPOINTS.md — dhammaan endpoints
+  docs/XaaDir-Backend.postman_collection.json — Postman collection
+
+FIIRO GAAR AH
+  Password-ka database-ka iyo JWT secret-ka GitHub laguma kaydinayo.
+  Backend-ku Hibernate ddl-auto=validate ayuu isticmaalaa; tables-kaaga ma beddelayo.

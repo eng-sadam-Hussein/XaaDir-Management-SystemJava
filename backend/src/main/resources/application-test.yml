@@ -1,0 +1,11 @@
+spring:
+  flyway:
+    enabled: false
+  jpa:
+    hibernate:
+      ddl-auto: none
+app:
+  database:
+    verify-on-startup: false
+  jwt:
+    secret: VGhpcy1pcy1hLXRlc3Qtc2VjcmV0LWZvci1YYWFkaXItYXBwLTIwMjYtMTIzNDU2Nzg5MA==

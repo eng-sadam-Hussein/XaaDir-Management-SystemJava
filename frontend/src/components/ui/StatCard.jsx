@@ -1,0 +1,5 @@
+import { ArrowUpRight } from 'lucide-react'
+export default function StatCard({ icon: Icon, label, value, hint, tone = 'blue' }) {
+  const tones = { blue: 'from-blue-600 to-blue-500 shadow-blue-600/20', green: 'from-emerald-600 to-emerald-500 shadow-emerald-600/20', orange: 'from-orange-600 to-orange-500 shadow-orange-600/20', violet: 'from-violet-600 to-violet-500 shadow-violet-600/20', rose: 'from-rose-600 to-rose-500 shadow-rose-600/20' }
+  return <div className="card group p-5"><div className="flex items-start justify-between"><div className={`flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br text-white shadow-lg ${tones[tone]}`}><Icon size={21} /></div><ArrowUpRight size={17} className="text-slate-300 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-blue-500" /></div><p className="mt-5 text-3xl font-black tracking-tight text-slate-900 dark:text-white">{value}</p><p className="mt-1 text-sm font-semibold text-slate-600 dark:text-slate-300">{label}</p>{hint && <p className="mt-2 text-xs text-slate-400">{hint}</p>}</div>
+}

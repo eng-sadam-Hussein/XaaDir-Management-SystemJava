@@ -1,0 +1,56 @@
+﻿# ==========================================
+# XaaDir Attendance Management System
+# ==========================================
+
+# Frontend dependencies and builds
+**/node_modules/
+**/dist/
+**/.vite/
+**/coverage/
+
+# Java / Spring Boot builds
+**/target/
+*.class
+*.jar
+*.war
+
+# Environment variables and secrets
+**/.env
+**/.env.*
+!**/.env.example
+**/.xaadir-jwt-secret
+**/application-local.yml
+**/application-prod.yml
+*.pem
+*.key
+*.p12
+
+# Logs
+*.log
+logs/
+
+# IDE settings
+.idea/
+.vscode/
+*.iml
+.classpath
+.project
+.settings/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.bak
+
+# Database binary backups
+*.backup
+*.dump
+
+# User uploads
+uploads/

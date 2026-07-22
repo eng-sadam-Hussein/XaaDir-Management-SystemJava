@@ -1,0 +1,109 @@
+erDiagram
+    ROLES ||--o{ USER_ROLES : grants
+    USERS ||--o{ USER_ROLES : receives
+    USERS ||--o| TEACHERS : profile
+    ACADEMIC_YEARS ||--o{ TERMS : contains
+    STUDENTS ||--o{ ENROLLMENTS : has
+    CLASSES ||--o{ ENROLLMENTS : contains
+    TERMS ||--o{ ENROLLMENTS : scopes
+    TEACHERS ||--o{ TEACHING_ASSIGNMENTS : receives
+    CLASSES ||--o{ TEACHING_ASSIGNMENTS : assigned
+    SUBJECTS ||--o{ TEACHING_ASSIGNMENTS : taught
+    TERMS ||--o{ TEACHING_ASSIGNMENTS : scopes
+    TEACHING_ASSIGNMENTS ||--o{ ATTENDANCE_SESSIONS : creates
+    ATTENDANCE_SESSIONS ||--o{ ATTENDANCE_RECORDS : contains
+    STUDENTS ||--o{ ATTENDANCE_RECORDS : receives
+    USERS ||--o{ AUDIT_LOGS : performs
+
+    ROLES {
+      bigint id PK
+      varchar name UK
+      varchar description
+    }
+    USERS {
+      bigint id PK
+      varchar username UK
+      varchar email UK
+      varchar password_hash
+      varchar status
+    }
+    USER_ROLES {
+      bigint user_id PK,FK
+      bigint role_id PK,FK
+      bigint assigned_by FK
+    }
+    TEACHERS {
+      bigint id PK
+      bigint user_id UK,FK
+      varchar employee_number UK
+      varchar status
+    }
+    STUDENTS {
+      bigint id PK
+      varchar admission_number UK
+      varchar full_name
+      varchar status
+    }
+    ACADEMIC_YEARS {
+      bigint id PK
+      varchar name UK
+      date start_date
+      date end_date
+      boolean is_current
+    }
+    TERMS {
+      bigint id PK
+      bigint academic_year_id FK
+      varchar name
+      date start_date
+      date end_date
+    }
+    CLASSES {
+      bigint id PK
+      varchar class_name
+      varchar section
+      integer capacity
+    }
+    SUBJECTS {
+      bigint id PK
+      varchar subject_code UK
+      varchar subject_name
+    }
+    ENROLLMENTS {
+      bigint id PK
+      bigint student_id FK
+      bigint class_id FK
+      bigint term_id FK
+      date enrollment_date
+      date end_date
+    }
+    TEACHING_ASSIGNMENTS {
+      bigint id PK
+      bigint teacher_id FK
+      bigint class_id FK
+      bigint subject_id FK
+      bigint term_id FK
+      date effective_from
+      date effective_to
+    }
+    ATTENDANCE_SESSIONS {
+      bigint id PK
+      bigint teaching_assignment_id FK
+      date session_date
+      time start_time
+      time end_time
+      varchar status
+    }
+    ATTENDANCE_RECORDS {
+      bigint id PK
+      bigint attendance_session_id FK
+      bigint student_id FK
+      varchar attendance_status
+    }
+    AUDIT_LOGS {
+      bigint id PK
+      varchar table_name
+      bigint entity_id
+      jsonb old_values
+      jsonb new_values
+    }

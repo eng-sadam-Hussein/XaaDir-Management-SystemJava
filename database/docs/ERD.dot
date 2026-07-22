@@ -1,0 +1,36 @@
+digraph XaaDirERD {
+  graph [rankdir=LR, bgcolor="white", pad="0.4", nodesep="0.55", ranksep="0.9", fontname="Arial"];
+  node [shape=record, style="rounded,filled", fillcolor="white", color="#334155", fontname="Arial", fontsize=10];
+  edge [color="#64748b", arrowsize=0.7, fontname="Arial", fontsize=9];
+
+  roles [label="{roles|id PK\lname\ldescription\l}"];
+  users [label="{users|id PK\lusername\lemail\lpassword_hash\lstatus\l}"];
+  user_roles [label="{user_roles|user_id PK FK\lrole_id PK FK\lassigned_by FK\l}"];
+  teachers [label="{teachers|id PK\luser_id UK FK\lemployee_number UK\lstatus\l}"];
+  students [label="{students|id PK\ladmission_number UK\lfull_name\lstatus\l}"];
+  years [label="{academic_years|id PK\lname UK\lstart_date\lend_date\lis_current\l}"];
+  terms [label="{terms|id PK\lacademic_year_id FK\lname\lstart_date\lend_date\l}"];
+  classes [label="{classes|id PK\lclass_name\lsection\lcapacity\l}"];
+  subjects [label="{subjects|id PK\lsubject_code UK\lsubject_name\l}"];
+  enrollments [label="{enrollments|id PK\lstudent_id FK\lclass_id FK\lterm_id FK\lenrollment_date\lend_date\l}"];
+  assignments [label="{teaching_assignments|id PK\lteacher_id FK\lclass_id FK\lsubject_id FK\lterm_id FK\leffective_from\leffective_to\l}"];
+  sessions [label="{attendance_sessions|id PK\lteaching_assignment_id FK\lsession_date\lstart_time\lend_time\lstatus\l}"];
+  records [label="{attendance_records|id PK\lattendance_session_id FK\lstudent_id FK\lattendance_status\l}"];
+  audit [label="{audit_logs|id PK\ltable_name\lentity_id\laction\lold_values JSONB\lnew_values JSONB\l}"];
+
+  users -> user_roles [label="1 to many"];
+  roles -> user_roles [label="1 to many"];
+  users -> teachers [label="1 to 0..1"];
+  years -> terms [label="1 to many"];
+  students -> enrollments [label="1 to many"];
+  classes -> enrollments [label="1 to many"];
+  terms -> enrollments [label="1 to many"];
+  teachers -> assignments [label="1 to many"];
+  classes -> assignments [label="1 to many"];
+  subjects -> assignments [label="1 to many"];
+  terms -> assignments [label="1 to many"];
+  assignments -> sessions [label="1 to many"];
+  sessions -> records [label="1 to many"];
+  students -> records [label="1 to many"];
+  users -> audit [style=dashed, label="actor id"];
+}

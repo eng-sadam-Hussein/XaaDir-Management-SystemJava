@@ -1,0 +1,10 @@
+target/
+.idea/
+.vscode/
+*.iml
+*.log
+.env
+.xaadir-local.env
+.xaadir-jwt-secret
+.DS_Store
+Thumbs.db

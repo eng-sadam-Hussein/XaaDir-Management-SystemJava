@@ -1,0 +1,9 @@
+import { Search } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import toast from 'react-hot-toast'
+import { reportApi } from '../api/services'
+import DataTable from '../components/ui/DataTable'
+import Input from '../components/ui/Input'
+import PageHeader from '../components/ui/PageHeader'
+import { formatDateTime } from '../utils/format'
+export default function AuditLogsPage(){const[data,setData]=useState({content:[],page:0,totalPages:1,totalElements:0});const[loading,setLoading]=useState(true);const[tableName,setTableName]=useState('');const load=async(page=0)=>{setLoading(true);try{setData(await reportApi.audits({page,tableName:tableName||undefined,sort:'performedAt,desc'}))}catch(e){toast.error(e.friendlyMessage)}finally{setLoading(false)}};useEffect(()=>{load()},[]);const cols=[{key:'performedAt',label:'Time',render:r=>formatDateTime(r.performedAt)},{key:'action',label:'Action',render:r=><span className="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">{r.action}</span>},{key:'tableName',label:'Table'},{key:'entityId',label:'Entity ID'},{key:'performedBy',label:'Performed by'},{key:'reason',label:'Reason',render:r=><span className="block max-w-sm truncate">{r.reason||'—'}</span>},{key:'clientAddress',label:'Client'}];return <div><PageHeader eyebrow="Traceability" title="Audit logs" description="Review the immutable history of changes made across core attendance entities."/><div className="mb-4 flex max-w-xl gap-3"><Input icon={Search} placeholder="Filter by table name..." value={tableName} onChange={e=>setTableName(e.target.value)}/><button onClick={()=>load(0)} className="rounded-xl bg-blue-600 px-5 text-sm font-bold text-white">Search</button></div><DataTable columns={cols} rows={data.content} loading={loading} pageData={data} onPageChange={load}/></div>}
